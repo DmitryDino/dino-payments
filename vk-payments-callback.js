@@ -1,19 +1,6 @@
 #!/usr/bin/env node
 'use strict';
 
-/**
- * Minimal VK Payments callback for Arrow Pulse.
- *
- * Required environment:
- *   VK_APP_SECRET   — secret from the VK application settings
- *   PORT            — optional, defaults to 8080
- *   VK_CALLBACK_DATA — optional JSON file path, defaults to ./server/data/orders.json
- *
- * The endpoint accepts VK's application/x-www-form-urlencoded POST callbacks.
- * It intentionally uses only Node's standard library so it can be deployed on
- * a small Node host without a package installation step.
- */
-
 const http = require('node:http');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
@@ -35,12 +22,10 @@ const PORT = Number(process.env.PORT || 8080);
 const DATA_FILE = path.resolve(process.env.VK_CALLBACK_DATA || path.join(__dirname, 'data', 'orders.json'));
 
 const PRODUCTS = Object.freeze({
-  hints_3: { title: '3 подсказки', price: 3 },
-  hints_10: { title: '10 подсказок', price: 7 },
-  extra_error: { title: '+1 ошибка', price: 5 },
-  extra_error_3: { title: '+3 ошибки', price: 12 },
-  remove_ads: { title: 'Без рекламы', price: 25 },
-  skin_pack: { title: 'Все стили', price: 20 }
+  coins_150:  { title: '150 монеток',  price: 30 },
+  coins_700:  { title: '700 монеток',  price: 120 },
+  coins_1600: { title: '1600 монеток', price: 250 },
+  coins_3500: { title: '3500 монеток', price: 500 }
 });
 
 function readOrders() {
